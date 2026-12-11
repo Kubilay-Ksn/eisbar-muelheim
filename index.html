@@ -155,6 +155,8 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
 .sorte { min-width: 0; display: flex; align-items: center; gap: 12px; background: var(--weiss); border-radius: 16px; padding: 12px 14px; transition: transform .18s ease, box-shadow .18s ease; }
 .sorte:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -14px rgba(43,26,20,.35); }
 .sorte[hidden] { display: none; }
+.alle-sorten { display: none; width: 100%; justify-content: center; margin-top: 12px; }
+.wischen { display: none; font-size: .85rem; color: var(--braun); margin: 0 0 10px; }
 .kugel { width: 34px; height: 34px; border-radius: 50%; flex: none; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.65) 0 14%, transparent 15%), var(--c); box-shadow: inset 0 -5px 0 rgba(0,0,0,.08); }
 .sorte .name { font-weight: 500; line-height: 1.2; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 .sorte .nr { display: block; font-size: .75rem; color: var(--braun); letter-spacing: .04em; }
@@ -306,7 +308,25 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
   .fuss .raster { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 560px) {
-  .becher, .stimmen, .mehr { grid-template-columns: 1fr; }
+  section { padding: 56px 0; }
+  .kopfzeile { margin-bottom: 24px; gap: 14px; }
+  /* Wischreihen statt langer Stapel */
+  .becher, .stimmen, .mehr { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 calc(-1 * var(--rand)); padding: 2px var(--rand) 10px; scroll-padding: 0 var(--rand); scrollbar-width: none; }
+  .becher::-webkit-scrollbar, .stimmen::-webkit-scrollbar, .mehr::-webkit-scrollbar { display: none; }
+  .becher > *, .stimmen > *, .mehr > * { flex: 0 0 84%; scroll-snap-align: start; }
+  .js .becher .auf, .js .stimmen .auf, .js .mehr .auf { opacity: 1; transform: none; }
+  .karte:hover, .sorte:hover { transform: none; }
+  .wischen { display: block; }
+  #stimmen-titel { margin-bottom: 20px !important; }
+  .sorten.zu .sorte:nth-child(n+13) { display: none; }
+  .alle-sorten { display: flex; }
+  .alle-sorten[hidden] { display: none; }
+  .besuch figure { display: none; }
+  .speisekarte { margin-top: 32px; gap: 8px; }
+  .speisekarte summary { padding: 14px 18px; font-size: 1.15rem; }
+  .fuss { padding: 40px 0 28px; }
+  .fuss .raster { gap: 24px 16px; }
+  .fuss .raster > :first-child { grid-column: 1 / -1; }
   .stellen li { font-size: 1rem; padding: 14px 12px; gap: 10px; hyphens: manual; }
   .stellen li::before { width: 10px; height: 10px; }
   .kachel.feier { grid-column: auto; }
@@ -316,7 +336,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
   .sorte { padding: 10px; gap: 9px; }
   .kugel { width: 28px; height: 28px; }
   .saison { display: none; }
-  .fuss .raster { grid-template-columns: 1fr; }
+  .fuss .raster { grid-template-columns: 1fr 1fr; }
   .marke img { height: 44px; }
   .marke small { display: none; }
   .geschichte figure { padding-bottom: 0; }
@@ -412,7 +432,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
       <button class="chip" aria-pressed="false" data-filter="saison">Nur in der Saison</button>
     </div>
 
-    <ul class="sorten" id="sorten-liste">
+    <ul class="sorten zu" id="sorten-liste">
       <li class="sorte" data-art="milch"><span class="kugel" style="--c:#F3E2B3"></span><span class="name"><span class="nr">01</span>Vanille<sup>9</sup></span></li>
       <li class="sorte" data-art="milch"><span class="kugel" style="--c:#6B3E2E"></span><span class="name"><span class="nr">02</span>Schokolade</span></li>
       <li class="sorte" data-art="milch"><span class="kugel" style="--c:#B98A5E"></span><span class="name"><span class="nr">03</span>Haselnuss</span></li>
@@ -449,6 +469,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
       <li class="sorte" data-art="frucht saison"><span class="kugel" style="--c:#F29A3A"></span><span class="name"><span class="nr">44</span>Sanddorn<sup>1</sup></span><span class="saison">Saison</span></li>
       <li class="sorte" data-art="frucht saison"><span class="kugel" style="--c:#E8573F"></span><span class="name"><span class="nr">45</span>Blutorange</span><span class="saison">Saison</span></li>
     </ul>
+    <button class="btn btn-umriss alle-sorten" id="alle-sorten" aria-controls="sorten-liste" aria-expanded="false">Alle 34 Sorten zeigen</button>
 
     <div class="preise auf" aria-label="Preise für Eisportionen">
       <div><b>2,50 €</b><span>1 Kugel</span></div>
@@ -473,6 +494,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
       <p>Das Neue, das Beste für zwei, der Klassiker und einer unserer Renner. Alle Renner gibt es für je 9 €. Die ganze Karte mit allen Preisen steht weiter unten.</p>
     </div>
 
+    <p class="wischen" aria-hidden="true">Wischen für mehr →</p>
     <div class="becher">
       <article class="karte auf">
         <img src="img/pistazien-teller.webp" alt="Pistazien-Teller: Kugeln Pistazieneis mit Sahne, ganzen Pistazien, Waffel und zwei Extra-Schälchen mit Pistazien und Schokosoße" width="900" height="675" loading="lazy">
@@ -747,6 +769,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
         <h2 id="mehr-titel">Feiern, verschenken, mitnehmen</h2>
       </div>
     </div>
+    <p class="wischen" aria-hidden="true">Wischen für mehr →</p>
     <div class="mehr">
       <article class="kachel feier auf">
         <img src="img/feier-terrasse.webp" alt="Gedeckte Tafel mit Buffet für eine Feier auf der Terrasse an der Ruhr" width="1200" height="900" loading="lazy">
@@ -783,6 +806,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
 <section class="stimmen-bg" aria-labelledby="stimmen-titel">
   <div class="wrap">
     <h2 id="stimmen-titel" class="auf" style="margin-bottom:36px">Das sagen unsere Gäste</h2>
+    <p class="wischen" aria-hidden="true">Wischen für mehr →</p>
     <div class="stimmen">
       <div class="note auf">
         <b>4,4</b>
@@ -916,7 +940,13 @@ document.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click"
   document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === chip));
   const f = chip.dataset.filter;
   document.querySelectorAll("#sorten-liste .sorte").forEach(s => { s.hidden = f !== "alle" && !s.dataset.art.split(" ").includes(f); });
+  if (f !== "alle") sortenAufklappen();
 }));
+function sortenAufklappen() {
+  document.getElementById("sorten-liste").classList.remove("zu");
+  const k = document.getElementById("alle-sorten"); k.hidden = true; k.setAttribute("aria-expanded", "true");
+}
+document.getElementById("alle-sorten").addEventListener("click", sortenAufklappen);
 
 // Öffnungsstatus: Saison 10.02.–15.11., sonst Winterpause
 (function () {
