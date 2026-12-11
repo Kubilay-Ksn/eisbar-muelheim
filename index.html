@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café EisBar – Eiscafé an der Ruhrpromenade in Mülheim</title>
+<meta name="description" content="Italienisches Eis aus eigener Herstellung an der Ruhrpromenade in Mülheim an der Ruhr: 34 Sorten, Eisbecher, Waffeln und Kaffee. Täglich 9–21 Uhr in der Saison.">
+<meta name="theme-color" content="#19C6DA">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="apple-touch-icon" href="img/favicon-180.png">
+<meta property="og:title" content="Café EisBar – Eis direkt an der Ruhr">
+<meta property="og:description" content="Hausgemachtes italienisches Eis unter türkisen Schirmen an der Ruhrpromenade in Mülheim.">
+<meta property="og:image" content="img/terrasse-schirme-1800.webp">
+<link rel="preload" href="fonts/saira-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/terrasse-schirme-900.webp" as="image" media="(max-width: 899px)">
+<link rel="preload" href="img/terrasse-schirme-1800.webp" as="image" media="(min-width: 900px)">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "IceCreamShop",
+  "name": "Café EisBar",
+  "alternateName": "Eisbar & Venezia",
+  "image": "img/terrasse-schirme-1800.webp",
+  "logo": "img/logo-eisbar.webp",
+  "telephone": "+49 173 4860201",
+  "email": "park.more@gmx.de",
+  "servesCuisine": ["Italienisches Eis", "Eisbecher", "Waffeln", "Kaffee"],
+  "priceRange": "€",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Ruhrpromenade 1",
+    "postalCode": "45468",
+    "addressLocality": "Mülheim an der Ruhr",
+    "addressCountry": "DE"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 51.4280795, "longitude": 6.8772439 },
+  "hasMap": "https://maps.app.goo.gl/4VZfNa4UCac9TSuE6",
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday","Monday","Tuesday","Wednesday","Thursday"], "opens": "09:00", "closes": "21:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "09:00", "closes": "21:30" }
+  ],
+  "specialOpeningHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-11-16", "validThrough": "2027-02-09" }
+  ],
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.4", "reviewCount": "164" },
+  "sameAs": ["https://www.tiktok.com/@eiscafe_eisbar"]
+}
+</script>
+
+<style>
+@font-face { font-family: "Saira Condensed"; src: url("fonts/saira-condensed-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Saira Condensed"; src: url("fonts/saira-condensed-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  /* Logo: gebürstete Bronze auf Schoko/Creme · Terrasse: Türkis der Schirme */
+  --creme: #F6F0E3;
+  --creme-2: #EFE5D2;
+  --weiss: #FFFDF8;
+  --text: #3B241D;        /* 12,7:1 auf Creme */
+  --schoko: #2B1A14;      /* dunkle Flächen, Creme darauf 14,7:1 */
+  --braun: #7A5222;       /* Bronze dunkel: Labels, 6:1 auf Creme */
+  --bronze: #B48246;      /* gemessen am Logo-Schild */
+  --bronze-hell: #D9A866; /* auf Schoko 7,7:1 */
+  --karamell: #D9A866;
+  --bronze-verlauf: linear-gradient(180deg, #F3D9A0 0%, #C8964F 45%, #8C5E24 78%, #5E3C12 100%);
+  --tuerkis: #19C6DA;     /* Schirme; Schoko-Text darauf 8:1 */
+  --tuerkis-hell: #BDEFF4;
+  --tuerkis-tief: #00727F;/* Links auf Creme 5:1 */
+  --radius: 22px;
+  --rand: clamp(20px, 5vw, 64px);
+  --breite: 1200px;
+  --display: "Saira Condensed", "Arial Narrow", sans-serif;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--creme); color: var(--text); font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--tuerkis-tief); text-underline-offset: 3px; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 3px solid var(--tuerkis-tief); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; line-height: .95; letter-spacing: .005em; margin: 0; color: var(--schoko); }
+h2 { font-size: clamp(2.3rem, 5vw, 3.6rem); }
+h3 { font-size: 1.6rem; font-weight: 700; }
+p { margin: 0 0 1em; }
+.wrap { max-width: var(--breite); margin: 0 auto; padding: 0 var(--rand); }
+.kicker { font: 700 .82rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--braun); margin-bottom: 14px; display: inline-flex; gap: 10px; align-items: center; }
+.kicker::before { content: ""; width: 26px; height: 3px; border-radius: 3px; background: var(--tuerkis); }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--schoko); color: var(--creme); padding: 10px 16px; border-radius: 999px; z-index: 100; }
+.skip:focus { left: 12px; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: .55em; padding: .85em 1.45em; border-radius: 999px; font: 700 1rem/1 var(--sans); text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease; }
+.btn svg { width: 1.15em; height: 1.15em; flex: none; }
+.btn-tuerkis { background: var(--tuerkis); color: var(--schoko); box-shadow: 0 6px 18px -8px rgba(0,114,127,.55); }
+.btn-tuerkis:hover { background: #2fd3e5; color: var(--schoko); transform: translateY(-2px); }
+.btn-hell { background: transparent; color: var(--creme); border-color: rgba(246,240,227,.75); }
+.btn-hell:hover { background: var(--creme); color: var(--schoko); }
+.btn-umriss { background: transparent; color: var(--schoko); border-color: var(--schoko); }
+.btn-umriss:hover { background: var(--schoko); color: var(--creme); }
+
+/* Hinweisleiste */
+.leiste { background: var(--schoko); color: var(--creme); font-size: .92rem; text-align: center; padding: 9px var(--rand); }
+.leiste strong { color: var(--tuerkis); font-weight: 700; }
+
+/* Header */
+.kopf { position: sticky; top: 0; z-index: 50; background: rgba(246,240,227,.94); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(59,36,29,.08); }
+.kopf .wrap { display: flex; align-items: center; gap: 24px; height: 72px; }
+.marke { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--schoko); margin-right: auto; }
+.marke img { height: 54px; width: auto; }
+.marke small { font: 700 .7rem/1.25 var(--sans); letter-spacing: .14em; color: var(--braun); text-transform: uppercase; padding-left: 14px; border-left: 1px solid rgba(122,82,34,.35); }
+.nav { display: flex; gap: 24px; }
+.kopf .btn { white-space: nowrap; }
+.nav a { white-space: nowrap; color: var(--text); text-decoration: none; font-weight: 500; font-size: .98rem; padding: 6px 0; border-bottom: 2px solid transparent; }
+.nav a:hover { border-color: var(--tuerkis); color: var(--schoko); }
+.menue-knopf { display: none; background: none; border: 2px solid var(--schoko); border-radius: 999px; padding: 8px 14px; font: 700 .9rem/1 var(--sans); color: var(--schoko); cursor: pointer; }
+
+/* Hero */
+.hero { position: relative; min-height: min(86vh, 820px); display: flex; align-items: flex-end; color: var(--creme); overflow: hidden; }
+.hero picture, .hero picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(43,26,20,.86) 0%, rgba(43,26,20,.62) 38%, rgba(43,26,20,0) 70%), linear-gradient(0deg, rgba(43,26,20,.55) 0%, rgba(43,26,20,0) 35%); }
+.hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 72px; padding-bottom: clamp(40px, 7vh, 80px); display: grid; grid-template-columns: minmax(0, 640px) auto; gap: 40px; align-items: end; justify-content: space-between; }
+.hero .kicker { color: var(--tuerkis-hell); }
+.hero h1 { color: var(--creme); font-size: clamp(2.9rem, 6.6vw, 5.6rem); }
+.hero h1 em { font-style: normal; color: var(--tuerkis); }
+.hero .lead { font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 34em; margin: 22px 0 28px; color: #F3EADB; }
+.hero .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
+.status { background: var(--weiss); color: var(--text); border-radius: var(--radius); padding: 22px 24px; width: 320px; box-shadow: 0 18px 50px -20px rgba(0,0,0,.55); }
+.status .zeile { display: flex; align-items: center; gap: 10px; font: 800 1.45rem/1.05 var(--display); text-transform: uppercase; color: var(--schoko); }
+.status .punkt { width: 12px; height: 12px; border-radius: 50%; background: var(--karamell); flex: none; box-shadow: 0 0 0 4px rgba(178,138,97,.22); }
+.status[data-zustand="offen"] .punkt { background: #1FA35B; box-shadow: 0 0 0 4px rgba(31,163,91,.2); }
+.status[data-zustand="pause"] .punkt { background: var(--tuerkis); box-shadow: 0 0 0 4px rgba(25,198,218,.25); }
+.status p { margin: 10px 0 0; font-size: .95rem; }
+.status .adresse { display: flex; gap: 8px; align-items: flex-start; padding-top: 12px; margin-top: 14px; border-top: 1px solid rgba(59,36,29,.12); }
+.status svg { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--tuerkis-tief); }
+
+/* Abschnitte */
+section { padding: clamp(72px, 10vw, 128px) 0; }
+.kopfzeile { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; margin-bottom: 40px; }
+.kopfzeile p { max-width: 36em; margin: 0; }
+
+/* Sorten */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.chip { font: 500 .95rem/1 var(--sans); padding: 10px 16px; border-radius: 999px; border: 1.5px solid rgba(59,36,29,.25); background: transparent; color: var(--text); cursor: pointer; transition: all .15s; }
+.chip:hover { border-color: var(--schoko); }
+.chip[aria-pressed="true"] { background: var(--schoko); border-color: var(--schoko); color: var(--creme); }
+.sorten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
+.sorte { min-width: 0; display: flex; align-items: center; gap: 12px; background: var(--weiss); border-radius: 16px; padding: 12px 14px; transition: transform .18s ease, box-shadow .18s ease; }
+.sorte:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -14px rgba(43,26,20,.35); }
+.sorte[hidden] { display: none; }
+.kugel { width: 34px; height: 34px; border-radius: 50%; flex: none; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.65) 0 14%, transparent 15%), var(--c); box-shadow: inset 0 -5px 0 rgba(0,0,0,.08); }
+.sorte .name { font-weight: 500; line-height: 1.2; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.sorte .nr { display: block; font-size: .75rem; color: var(--braun); letter-spacing: .04em; }
+.sorte sup { font-size: .7em; color: var(--braun); }
+.saison { margin-left: auto; font: 700 .68rem/1 var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--tuerkis-tief); background: var(--tuerkis-hell); padding: 5px 7px; border-radius: 999px; }
+.preise { margin-top: 32px; display: grid; grid-template-columns: repeat(5, 1fr) 1.4fr; background: var(--schoko); color: var(--creme); border-radius: var(--radius); overflow: hidden; }
+.preise div { padding: 18px 16px; border-right: 1px solid rgba(246,240,227,.12); }
+.preise div:last-child { border: 0; background: var(--tuerkis); color: var(--schoko); }
+.preise b { display: block; font: 800 1.9rem/1 var(--display); }
+.preise span { font-size: .88rem; opacity: .9; }
+.fussnote { font-size: .88rem; color: var(--braun); margin-top: 16px; }
+
+/* Becher */
+.becher-bg { background: var(--weiss); }
+.becher { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.karte { background: var(--creme); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease; }
+.karte:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -22px rgba(43,26,20,.45); }
+.karte img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; background: #EDE6D8; }
+.karte .innen { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.karte h3 { font-size: 1.45rem; }
+.karte p { font-size: .95rem; margin: 0; }
+.karte .preis { margin-top: auto; padding-top: 10px; font: 800 1.5rem/1 var(--display); color: var(--schoko); }
+.karte .preis s { font: 500 .9rem var(--sans); color: var(--braun); margin-left: 6px; }
+.badge { align-self: flex-start; font: 700 .72rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--creme); background: var(--braun); padding: 6px 9px; border-radius: 999px; }
+
+.speisekarte { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; align-items: start; }
+.speisekarte details { background: var(--creme); border-radius: 18px; }
+.speisekarte summary { list-style: none; cursor: pointer; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 800 1.35rem/1 var(--display); text-transform: uppercase; color: var(--schoko); }
+.speisekarte summary::-webkit-details-marker { display: none; }
+.speisekarte summary::after { content: "+"; font: 400 1.6rem/1 var(--sans); color: var(--tuerkis-tief); transition: transform .2s; }
+.speisekarte details[open] summary::after { transform: rotate(45deg); }
+.speisekarte summary small { font: 500 .85rem var(--sans); text-transform: none; color: var(--braun); margin-left: auto; }
+.liste { list-style: none; margin: 0; padding: 0 22px 18px; }
+.liste li { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 10px 0; border-top: 1px dashed rgba(59,36,29,.2); }
+.liste .p { font-weight: 700; white-space: nowrap; }
+.liste .z { grid-column: 1; font-size: .88rem; color: var(--braun); }
+.liste .info { display: block; padding: 10px 0 4px; font-size: .9rem; color: var(--braun); border: 0; }
+
+/* Geschichte */
+.geschichte { background: var(--schoko); color: #EFE5D2; }
+.geschichte h2 { color: var(--creme); }
+.geschichte .kicker { color: var(--tuerkis); }
+.geschichte .raster { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.geschichte figure { margin: 0; position: relative; padding-bottom: 18%; }
+.geschichte figure img { border-radius: var(--radius); width: 100%; }
+.geschichte figure .alt { position: absolute; right: -4%; bottom: 0; width: 52%; border: 6px solid var(--schoko); border-radius: 18px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.7); }
+.geschichte figcaption { position: absolute; left: 0; bottom: 0; width: 48%; font-size: .85rem; color: var(--karamell); }
+.geschichte .lead { font-size: 1.2rem; color: var(--creme); margin-top: 22px; }
+.zitat { margin: 28px 0 0; padding: 20px 24px; border-left: 4px solid var(--tuerkis); background: rgba(246,240,227,.06); border-radius: 0 16px 16px 0; }
+.zitat p { font: 700 1.5rem/1.15 var(--display); text-transform: uppercase; color: var(--creme); margin: 0 0 8px; }
+.zitat cite { font-style: normal; font-size: .88rem; color: var(--karamell); }
+
+/* Mehr */
+.mehr { display: grid; grid-template-columns: 1.3fr 1fr 1fr; grid-auto-rows: auto; gap: 18px; }
+.kachel { border-radius: var(--radius); padding: 28px; background: var(--weiss); display: flex; flex-direction: column; gap: 10px; }
+.kachel h3 { font-size: 1.75rem; }
+.kachel p { margin: 0; }
+.kachel ul { margin: 4px 0 0; padding-left: 1.1em; }
+.kachel .unten { margin-top: auto; padding-top: 14px; }
+.kachel.feier { grid-row: span 2; padding: 0; overflow: hidden; background: var(--tuerkis-hell); }
+.kachel.feier img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+.kachel.feier .innen { padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.kachel.tuerkis { background: var(--tuerkis); }
+.kachel.dunkel { background: var(--schoko); color: var(--creme-2); }
+.kachel.dunkel h3 { color: var(--creme); }
+.gross { font: 800 2.6rem/1 var(--display); color: var(--schoko); }
+.kachel.dunkel .gross { color: var(--tuerkis); }
+
+/* Stimmen */
+.stimmen-bg { background: var(--creme-2); }
+.stimmen { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 18px; align-items: stretch; }
+.note { background: var(--schoko); color: var(--creme); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; justify-content: center; }
+.note b { font: 800 4.4rem/1 var(--display); background: var(--bronze-verlauf); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sterne { color: var(--tuerkis); letter-spacing: 3px; font-size: 1.2rem; }
+.stimme { background: var(--weiss); border-radius: var(--radius); padding: 26px; margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.stimme p { font-size: 1.08rem; margin: 0; }
+.stimme cite { font-style: normal; font-size: .85rem; color: var(--braun); }
+
+/* Besuch */
+.besuch .raster { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: stretch; }
+.besuch figure { margin: 0; border-radius: var(--radius); overflow: hidden; min-height: 420px; position: relative; }
+.besuch figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.zeiten { width: 100%; border-collapse: collapse; margin: 18px 0 8px; font-size: 1rem; }
+.zeiten th, .zeiten td { text-align: left; padding: 9px 0; border-bottom: 1px solid rgba(59,36,29,.12); font-weight: 400; }
+.zeiten td { text-align: right; font-variant-numeric: tabular-nums; }
+.zeiten tr.heute th, .zeiten tr.heute td { font-weight: 700; color: var(--schoko); }
+.zeiten tr.heute th::after { content: " · heute"; color: var(--tuerkis-tief); font-weight: 500; }
+.pause-hinweis { background: var(--tuerkis-hell); border-radius: 14px; padding: 12px 16px; font-size: .95rem; margin: 14px 0 6px; }
+.kontakt { list-style: none; padding: 0; margin: 22px 0 28px; display: grid; gap: 10px; }
+.kontakt li { display: flex; gap: 12px; align-items: flex-start; }
+.kontakt svg { width: 20px; height: 20px; color: var(--tuerkis-tief); flex: none; margin-top: 3px; }
+.besuch .knoepfe { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Footer */
+.fuss { background: var(--schoko); color: #D9CBB4; padding: 56px 0 40px; font-size: .95rem; }
+.fuss .raster { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+.fuss h3 { color: var(--creme); font-size: 1.2rem; margin-bottom: 10px; }
+.fuss a { color: #D9CBB4; }
+.fuss a:hover { color: var(--tuerkis); }
+.fuss ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.fuss .marke { color: var(--creme); }
+.fuss .unten { border-top: 1px solid rgba(246,240,227,.12); margin-top: 40px; padding-top: 20px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: .85rem; }
+
+/* Einblenden */
+.js .auf { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.js .auf.da { opacity: 1; transform: none; }
+
+/* Responsive */
+/* Jobs */
+.jobs-bg { background: var(--tuerkis-hell); }
+.jobs { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.jobs h2 { margin-bottom: 18px; }
+.jobs .lead { margin: 0 0 22px; }
+.arten { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+.arten li { font: 700 .9rem/1 var(--sans); padding: 9px 14px; border-radius: 999px; background: var(--schoko); color: var(--creme); }
+.jobs .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
+.jobs .hinweis { font-size: .9rem; margin: 14px 0 0; color: var(--text); }
+.stellen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.stellen li { background: var(--weiss); border-radius: 18px; padding: 18px 20px; display: flex; align-items: center; gap: 12px; font: 800 1.2rem/1.1 var(--display); text-transform: uppercase; color: var(--schoko); }
+.stellen li::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--tuerkis); box-shadow: 0 0 0 4px rgba(25,198,218,.25); }
+
+@media (max-width: 1080px) {
+  .becher { grid-template-columns: repeat(2, 1fr); }
+  .stimmen { grid-template-columns: 1fr 1fr; }
+  .mehr { grid-template-columns: 1fr 1fr; }
+  .kachel.feier { grid-column: span 2; grid-row: auto; }
+  .preise { grid-template-columns: repeat(5, 1fr); }
+  .preise div:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 1000px) {
+  .nav { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--creme); padding: 8px var(--rand) 20px; border-bottom: 1px solid rgba(59,36,29,.1); }
+  .nav.offen { display: flex; }
+  .nav a { padding: 14px 0; border-bottom: 1px solid rgba(59,36,29,.08); font-size: 1.1rem; }
+  .menue-knopf { display: inline-block; }
+  .kopf .btn { display: none; }
+}
+@media (max-width: 899px) {
+  .jobs { grid-template-columns: 1fr; }
+  .hero { min-height: auto; align-items: stretch; }
+  .hero::after { background: linear-gradient(0deg, rgba(43,26,20,.94) 0%, rgba(43,26,20,.78) 48%, rgba(43,26,20,.15) 82%); }
+  .hero .wrap { grid-template-columns: 1fr; gap: 18px; padding-top: 64px; padding-bottom: 22px; }
+  .hero h1 { font-size: clamp(2.5rem, 11vw, 3.4rem); }
+  .hero .lead { margin: 12px 0 18px; font-size: 1rem; }
+  .hero .knoepfe { order: 3; }
+  .status { width: 100%; padding: 16px 18px; }
+  .status .zeile { font-size: 1.25rem; }
+  .geschichte .raster, .besuch .raster, .speisekarte { grid-template-columns: 1fr; }
+  .besuch figure { min-height: 260px; }
+  .fuss .raster { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .becher, .stimmen, .mehr { grid-template-columns: 1fr; }
+  .stellen li { font-size: 1rem; padding: 14px 12px; gap: 10px; hyphens: manual; }
+  .stellen li::before { width: 10px; height: 10px; }
+  .kachel.feier { grid-column: auto; }
+  .preise { grid-template-columns: repeat(3, 1fr); }
+  .preise b { font-size: 1.5rem; }
+  .sorten { grid-template-columns: 1fr 1fr; }
+  .sorte { padding: 10px; gap: 9px; }
+  .kugel { width: 28px; height: 28px; }
+  .saison { display: none; }
+  .fuss .raster { grid-template-columns: 1fr; }
+  .marke img { height: 44px; }
+  .marke small { display: none; }
+  .geschichte figure { padding-bottom: 0; }
+  .geschichte figure .alt { position: relative; display: block; right: auto; margin: -16% 0 0 auto; width: 58%; border-width: 4px; }
+  .geschichte figcaption { position: static; width: auto; margin-top: 12px; }
+  .hero .knoepfe .btn { flex: 1; justify-content: center; white-space: nowrap; padding: .85em 1em; }
+  .leiste { font-size: .82rem; padding: 7px 14px; }
+  .status p { font-size: .9rem; }
+  .status .adresse { margin-top: 10px; padding-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .js .auf { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<div class="leiste" id="leiste" role="status">
+  <strong>Winterpause:</strong> Ab dem 10. Februar 2027 sind wir wieder an der Ruhr für euch da.
+</div>
+
+<header class="kopf">
+  <div class="wrap">
+    <a class="marke" href="#">
+      <img src="img/logo-eisbar.webp" alt="Café EisBar" width="143" height="54">
+      <small>Gelateria<br>Caféteria</small>
+    </a>
+    <nav class="nav" id="nav" aria-label="Hauptmenü">
+      <a href="#sorten">Sorten</a>
+      <a href="#becher">Eisbecher &amp; Karte</a>
+      <a href="#mehr">Feiern</a>
+      <a href="#geschichte">Über uns</a>
+      <a href="#jobs">Jobs</a>
+      <a href="#besuch">Anfahrt</a>
+    </nav>
+    <a class="btn btn-tuerkis" href="https://maps.app.goo.gl/4VZfNa4UCac9TSuE6" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      Route planen
+    </a>
+    <button class="menue-knopf" id="menue-knopf" aria-expanded="false" aria-controls="nav">Menü</button>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<!-- HERO -->
+<section class="hero" style="padding:0" aria-labelledby="titel">
+  <picture>
+    <source media="(min-width: 900px)" srcset="img/terrasse-schirme-1800.webp">
+    <img src="img/terrasse-schirme-900.webp" alt="Terrasse der Café EisBar mit türkisen Sonnenschirmen und Palmen an der Ruhrpromenade in Mülheim" width="900" height="676" fetchpriority="high">
+  </picture>
+  <div class="wrap">
+    <div>
+      <p class="kicker">Gelateria · Caféteria</p>
+      <h1 id="titel">Italienisches Eis <em>direkt an der Ruhr</em> in Mülheim</h1>
+      <p class="lead">Jeden Tag frisch im Haus gemacht, nach unveränderter Familienrezeptur. Dazu Eisbecher, Riesen-Waffeln und Kaffee unter unseren türkisen Schirmen.</p>
+      <div class="knoepfe">
+        <a class="btn btn-tuerkis" href="#sorten">34 Sorten</a>
+        <a class="btn btn-hell" href="tel:+491734860201">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          Anrufen
+        </a>
+      </div>
+    </div>
+    <aside class="status" id="status" data-zustand="pause" aria-live="polite">
+      <div class="zeile"><span class="punkt" aria-hidden="true"></span><span id="status-titel">Winterpause bis 9. Februar</span></div>
+      <p id="status-text">Ab 10.02.2027 wieder täglich ab 9 Uhr geöffnet. So–Do 9–21 Uhr, Fr &amp; Sa 9–21:30 Uhr.</p>
+      <div class="adresse">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span>Ruhrpromenade 1, 45468 Mülheim an der Ruhr · <a href="https://maps.app.goo.gl/4VZfNa4UCac9TSuE6" target="_blank" rel="noopener">Route</a></span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- SORTEN -->
+<section id="sorten" aria-labelledby="sorten-titel">
+  <div class="wrap">
+    <div class="kopfzeile auf">
+      <div>
+        <p class="kicker">Aus eigener Herstellung</p>
+        <h2 id="sorten-titel">34 Sorten in der Theke</h2>
+      </div>
+      <p>19 Milcheis- und 15 Fruchteissorten, alle bei uns im Haus gemacht. Sorten mit „Saison“ gibt es abwechselnd, wenn die Früchte reif sind.</p>
+    </div>
+
+    <div class="chips" role="group" aria-label="Sorten filtern">
+      <button class="chip" aria-pressed="true" data-filter="alle">Alle</button>
+      <button class="chip" aria-pressed="false" data-filter="milch">Milcheis</button>
+      <button class="chip" aria-pressed="false" data-filter="frucht">Fruchteis</button>
+      <button class="chip" aria-pressed="false" data-filter="saison">Nur in der Saison</button>
+    </div>
+
+    <ul class="sorten" id="sorten-liste">
+      <li class="sorte" data-art="milch"><span class="kugel" style="--c:#F3E2B3"></span><span class="name"><span class="nr">01</span>Vanille<sup>9</sup></span></li>
+      <li class="sorte" data-art="milch"><span class="kugel" style="--c:#6B3E2E"></span><span class="name"><span class="nr">02</span>Schokolade</span></li>
+      <li class="sorte" data-art="milch"><span class="kugel" style="--c:#B98A5E"></span><span class="name"><span class="nr">03</span>Haselnuss</span></li>
+      <li class="sorte" data-art="milch"><span class="kugel" style="--c:#D9B48A"></span><span class="name"><span class="nr">04</span>Malaga</span></li>
+      <li class="sorte" data-art="milch"><span class="kugel" style="--c:radial-gradient(circle at 68% 42%, #3B241D 0 5%, transparent 6%), radial-gradient(circle at 40% 66%, #3B241D 0 6%, transparent 7%), radial-gradient(circle at 70% 76%, #3B241D 0 4%, transparent 5%), radial-gradient(circle at 24% 46%, #3B241D 0 3%, transparent 4%), radial-gradient(circle at 52% 24%, #3B241D 0 3%, transparent 4%), #F4EFE4"></span><span class="name"><span class="nr">05</span>Stracciatella<sup>8</sup></span></li>
+      <li class="sorte" data-art="milch"><span class="kugel" style="--c:#A8DCC4"></span><span class="name"><span class="nr">06</span>Schoko-Minz<sup>8</sup></span></li>
+      <li class="sorte" data-art="milch"><span class="kugel" style="--c:#EFC6CF"></span><span class="name"><span class="nr">07</span>Amarena<sup>1</sup></span></li>
+      <li class="sorte" data-art="milch"><span class="kugel" style="--c:#A47551"></span><span class="name"><span class="nr">08</span>Cappuccino / Mokka<sup>6</sup></span></li>
+      <li class="sorte" data-art="milch"><span class="kugel" style="--c:#B5C98A"></span><span class="name"><span class="nr">09</span>Pistazie</span></li>
+      <li class="sorte" data-art="milch"><span class="kugel" style="--c:#E6D6BB"></span><span class="name"><span class="nr">10</span>Cookies</span></li>
+      <li class="sorte" data-art="milch"><span class="kugel" style="--c:#FBF7EE"></span><span class="name"><span class="nr">11</span>Griech.-Joghurt</span></li>
+      <li class="sorte" data-art="milch"><span class="kugel" style="--c:#F6C6D0"></span><span class="name"><span class="nr">12</span>Joghurt Frucht</span></li>
+      <li class="sorte" data-art="milch"><span class="kugel" style="--c:#7EC8F2"></span><span class="name"><span class="nr">13</span>Bubble Gum<sup>1</sup> <small>(Blauer Engel)</small></span></li>
+      <li class="sorte" data-art="milch"><span class="kugel" style="--c:#8A5A3C"></span><span class="name"><span class="nr">14</span>Gianduia <small>(Nougat)</small></span></li>
+      <li class="sorte" data-art="milch"><span class="kugel" style="--c:#D8BE96"></span><span class="name"><span class="nr">15</span>Tiramisu<sup>6</sup></span></li>
+      <li class="sorte" data-art="milch"><span class="kugel" style="--c:#C9A77C"></span><span class="name"><span class="nr">16</span>Walnuss</span></li>
+      <li class="sorte" data-art="milch"><span class="kugel" style="--c:#F2D46B"></span><span class="name"><span class="nr">17</span>Eierlikör<sup>8</sup></span></li>
+      <li class="sorte" data-art="milch"><span class="kugel" style="--c:#D9A25B"></span><span class="name"><span class="nr">18</span>Karamel</span></li>
+      <li class="sorte" data-art="milch saison"><span class="kugel" style="--c:#F7F4EE"></span><span class="name"><span class="nr">19</span>Kokos</span><span class="saison">Saison</span></li>
+
+      <li class="sorte" data-art="frucht"><span class="kugel" style="--c:#F28C9B"></span><span class="name"><span class="nr">31</span>Erdbeer</span></li>
+      <li class="sorte" data-art="frucht"><span class="kugel" style="--c:#F7EA8A"></span><span class="name"><span class="nr">32</span>Zitrone</span></li>
+      <li class="sorte" data-art="frucht"><span class="kugel" style="--c:#F5E7A1"></span><span class="name"><span class="nr">33</span>Banane</span></li>
+      <li class="sorte" data-art="frucht saison"><span class="kugel" style="--c:#8C7BC7"></span><span class="name"><span class="nr">34</span>Heidelbeer</span><span class="saison">Saison</span></li>
+      <li class="sorte" data-art="frucht"><span class="kugel" style="--c:#F7C08A"></span><span class="name"><span class="nr">35</span>Melone</span></li>
+      <li class="sorte" data-art="frucht saison"><span class="kugel" style="--c:#F6DD7A"></span><span class="name"><span class="nr">36</span>Ananas</span><span class="saison">Saison</span></li>
+      <li class="sorte" data-art="frucht"><span class="kugel" style="--c:#F2B94B"></span><span class="name"><span class="nr">37</span>Maracuja</span></li>
+      <li class="sorte" data-art="frucht"><span class="kugel" style="--c:#F5B547"></span><span class="name"><span class="nr">38</span>Mango</span></li>
+      <li class="sorte" data-art="frucht saison"><span class="kugel" style="--c:#B8263F"></span><span class="name"><span class="nr">39</span>Kirsch</span><span class="saison">Saison</span></li>
+      <li class="sorte" data-art="frucht saison"><span class="kugel" style="--c:#F37C82"></span><span class="name"><span class="nr">40</span>Wassermelone</span><span class="saison">Saison</span></li>
+      <li class="sorte" data-art="frucht"><span class="kugel" style="--c:#E8678A"></span><span class="name"><span class="nr">41</span>Himbeere</span></li>
+      <li class="sorte" data-art="frucht saison"><span class="kugel" style="--c:#C73E5A"></span><span class="name"><span class="nr">42</span>Granatapfel</span><span class="saison">Saison</span></li>
+      <li class="sorte" data-art="frucht"><span class="kugel" style="--c:#8FD19E"></span><span class="name"><span class="nr">43</span>Waldmeister<sup>1</sup></span></li>
+      <li class="sorte" data-art="frucht saison"><span class="kugel" style="--c:#F29A3A"></span><span class="name"><span class="nr">44</span>Sanddorn<sup>1</sup></span><span class="saison">Saison</span></li>
+      <li class="sorte" data-art="frucht saison"><span class="kugel" style="--c:#E8573F"></span><span class="name"><span class="nr">45</span>Blutorange</span><span class="saison">Saison</span></li>
+    </ul>
+
+    <div class="preise auf" aria-label="Preise für Eisportionen">
+      <div><b>2,50 €</b><span>1 Kugel</span></div>
+      <div><b>4,00 €</b><span>2 Kugeln</span></div>
+      <div><b>6,00 €</b><span>3 Kugeln</span></div>
+      <div><b>8,00 €</b><span>4 Kugeln</span></div>
+      <div><b>10,00 €</b><span>5 Kugeln (XL)</span></div>
+      <div><b>2,20 €</b><span>Echte sizilianische Pistazie, 1 Kugel</span></div>
+    </div>
+    <p class="fussnote">Mindestbestellung am Tisch: 2 Kugeln oder 1 Kugel mit Sahne. Fruchteis mit Farbstoff. Zusatzstoffe: <sup>1</sup> mit Farbstoff, <sup>6</sup> mit Koffein, <sup>8</sup> mit kakaohaltiger Fettglasur, <sup>9</sup> mit Geschmack. <a href="#allergene">Allergene</a></p>
+  </div>
+</section>
+
+<!-- BECHER -->
+<section id="becher" class="becher-bg" aria-labelledby="becher-titel">
+  <div class="wrap">
+    <div class="kopfzeile auf">
+      <div>
+        <p class="kicker">Eisbecher &amp; Teller</p>
+        <h2 id="becher-titel">Lieblinge aus der Karte</h2>
+      </div>
+      <p>Das Neue, das Beste für zwei, der Klassiker und einer unserer Renner. Alle Renner gibt es für je 9 €. Die ganze Karte mit allen Preisen steht weiter unten.</p>
+    </div>
+
+    <div class="becher">
+      <article class="karte auf">
+        <img src="img/pistazien-teller.webp" alt="Pistazien-Teller: Kugeln Pistazieneis mit Sahne, ganzen Pistazien, Waffel und zwei Extra-Schälchen mit Pistazien und Schokosoße" width="900" height="675" loading="lazy">
+        <div class="innen">
+          <span class="badge">Neu</span>
+          <h3>Pistazien-Teller</h3>
+          <p>Echt sizilianisches Pistazieneis mit Pistazien, Nusslikör und Schokotopping. Extra-Schälchen Pistazien oder Schokosoße je 2 €.</p>
+          <p class="preis">11,00 €</p>
+        </div>
+      </article>
+      <article class="karte auf">
+        <img src="img/amore-mio-teller.webp" alt="Amore-Mio-Teller auf Glasplatte: Schoko- und Vanille-Spaghettieis mit Waffelherz, frischen Erdbeeren und Erdbeersoße" width="900" height="675" loading="lazy">
+        <div class="innen">
+          <span class="badge">Per due · für zwei</span>
+          <h3>Amore-Mio-Teller</h3>
+          <p>Zwei verschiedene Spaghettieis mit frischen Erdbeeren und Erdbeersoße.</p>
+          <p class="preis">16,50 € <s>18,50 €</s></p>
+        </div>
+      </article>
+      <article class="karte auf">
+        <img src="img/spaghetti-erdbeer-teller.webp" alt="Spaghetti Erdbeer Teller mit Vanilleeis, Erdbeersoße, weißen Schokostreuseln, frischen Erdbeeren und Waffelherz" width="900" height="675" loading="lazy">
+        <div class="innen">
+          <span class="badge">Klassiker</span>
+          <h3>Spaghetti Erdbeer Teller</h3>
+          <p>Vanilleeis, Sahne, Erdbeertopping, frische Erdbeeren und Schokostreusel.</p>
+          <p class="preis">10,50 €</p>
+        </div>
+      </article>
+      <article class="karte auf">
+        <img src="img/banana-split.webp" alt="Banana Split: ganze Banane mit drei Kugeln Eis, Sahne, Kirschen, Krokant und Schokosoße" width="900" height="675" loading="lazy">
+        <div class="innen">
+          <span class="badge">Renner</span>
+          <h3>Banana Split</h3>
+          <p>Ganze Banane, gemischtes Eis, Amarenakirschen, Krokant und Schokotopping.</p>
+          <p class="preis">9,00 €</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="speisekarte" id="karte" aria-label="Komplette Karte">
+      <div>
+        <details>
+          <summary>Per due <small>für zwei</small></summary>
+          <ul class="liste">
+            <li><span>Feinschmecker-Teller</span><span class="p">16,50 €</span><span class="z">8 Eissorten nach Wahl plus Sahne, oder ihr lasst euch 8× überraschen</span></li>
+            <li><span>Amore-Mio-Teller</span><span class="p">16,50 €</span><span class="z">2 verschiedene Spaghettieis, frische Erdbeeren, Erdbeersoße</span></li>
+            <li class="info">Angebotspreis je Teller (statt 18,50 €)</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Unsere Renner <small>je 9,00 €</small></summary>
+          <ul class="liste">
+            <li><span>1101 Amarena Teller<sup>1</sup></span><span class="p">9,00 €</span><span class="z">Eis, knackige Amarenakirschen, Sahne, Amarenatopping</span></li>
+            <li><span>1102 Mandarinen Teller</span><span class="p">9,00 €</span><span class="z">Eis, Mandarinen, Sahne, Tropicaltopping</span></li>
+            <li><span>1103 Schwarzwald Teller</span><span class="p">9,00 €</span><span class="z">Eis, Sauerkirschen, Kirschwasser, Sahne, Schokotopping</span></li>
+            <li><span>1104 Eierlikör Teller</span><span class="p">9,00 €</span><span class="z">Eis, Eierlikör, Sahne, Schokotopping</span></li>
+            <li><span>1105 Malaga Teller</span><span class="p">9,00 €</span><span class="z">Eis, Rumrosinen, Sahne, Rum</span></li>
+            <li><span>1106 Banana Split</span><span class="p">9,00 €</span><span class="z">Eis, ganze Banane, Amarenakirschen, Krokant, Schokotopping</span></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Spaghetti &amp; mehr</summary>
+          <ul class="liste">
+            <li><span>501 Pizza Teller</span><span class="p">12,00 €</span><span class="z">Eis, Sahne, frische Früchte, Topping, Schokostreusel</span></li>
+            <li><span>502 Spaghetti Teller</span><span class="p">9,50 €</span><span class="z">Vanilleeis, Sahne, Erdbeertopping, Schokostreusel</span></li>
+            <li><span>503 Riesen Spaghetti Teller</span><span class="p">11,00 €</span><span class="z">Vanilleeis, Sahne, Erdbeertopping, Schokostreusel</span></li>
+            <li><span>504 Spaghetti Erdbeer Teller</span><span class="p">10,50 €</span><span class="z">Vanilleeis, Sahne, Erdbeertopping, Erdbeeren, Schokostreusel</span></li>
+            <li><span>505 Riesen Spaghetti Erdbeer Teller</span><span class="p">12,50 €</span><span class="z">wie 504, in groß</span></li>
+            <li><span>506 Spaghetti Mio</span><span class="p">12,50 €</span><span class="z">in gewünschten Eissorten, Sahne, Soße, Schokostreusel weiß oder braun</span></li>
+            <li><span>507 Lasagne Teller</span><span class="p">10,00 €</span><span class="z">Vanilleeis, Sahne, Waldfrüchte, Erdbeertopping, Schokostreusel</span></li>
+            <li><span>508 Spaghetti Spezial Teller</span><span class="p">12,00 €</span><span class="z">Vanilleeis, Sahne, Erdbeertopping, frische Früchte, Schokostreusel</span></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Fruchtig-frisch</summary>
+          <ul class="liste">
+            <li><span>801 Mango Teller</span><span class="p">9,00 €</span><span class="z">Eis, Sahne, Mango-Fruchtfleisch, Mango-Scheiben, Topping</span></li>
+            <li><span>802 Frucht Teller</span><span class="p">9,50 €</span><span class="z">Eis, frische Früchte der Saison, Sahne, Topping</span></li>
+            <li><span>803 Riesen Frucht Teller</span><span class="p">12,00 €</span><span class="z">wie 802, in groß</span></li>
+            <li><span>804 Italia Teller</span><span class="p">9,00 €</span><span class="z">Eis, Sahne, Erdbeeren, Kiwi, Banane, Topping</span></li>
+            <li><span>805 Heißer Himbeer Teller</span><span class="p">9,00 €</span><span class="z">Vanilleeis, heiße Himbeeren, Sahne, Topping</span></li>
+            <li><span>806 Heißer Kirsch Teller</span><span class="p">9,00 €</span><span class="z">Vanilleeis, heiße Kirschen, Sahne, Topping</span></li>
+            <li><span>807 Erdbeer Teller</span><span class="p">9,00 €</span><span class="z">Eis, frische Erdbeeren, Sahne, Erdbeertopping</span></li>
+            <li><span>808 Riesen Erdbeer Teller</span><span class="p">12,00 €</span><span class="z">wie 807, in groß</span></li>
+            <li><span>901 Honigmelone Teller</span><span class="p">9,00 €</span><span class="z">Eis, Honigmelone, Sahne, Topping</span></li>
+            <li><span>902 Ananas Schiffchen</span><span class="p">11,00 €</span><span class="z">halbe Ananas mit Fruchtfleisch, Eis, Sahne, Topping</span></li>
+            <li><span>903 Waldbeer Teller</span><span class="p">9,00 €</span><span class="z">Eis, Waldbeeren, Sahne, Topping</span></li>
+            <li><span>904 Ananas Teller</span><span class="p">9,00 €</span><span class="z">Eis, Ananas, Sahne, Topping</span></li>
+            <li><span>905 Bananen Teller</span><span class="p">9,00 €</span><span class="z">Eis, Sahne, Bananen, Schokotopping</span></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Joghurt-Spezialitäten</summary>
+          <ul class="liste">
+            <li><span>601 Greek-Joghurt</span><span class="p">9,00 €</span><span class="z">Eis mit griechischem Joghurt, Walnüssen und Honig</span></li>
+            <li><span>602 Joghurt-Erdbeer</span><span class="p">9,00 €</span><span class="z">Eis, Landjoghurt, Erdbeeren, Erdbeertopping</span></li>
+            <li><span>603 Joghurt-Banane</span><span class="p">9,00 €</span><span class="z">Eis, Landjoghurt, Bananen, Bananen- und Schokotopping</span></li>
+            <li><span>604 Joghurt-Amarena<sup>1</sup></span><span class="p">9,00 €</span><span class="z">Eis, Landjoghurt, Amarenakirschen, Amarenasoße</span></li>
+            <li><span>605 Joghurt-Erdbeer-Banane</span><span class="p">9,00 €</span><span class="z">Eis, Landjoghurt, Erdbeeren, Bananen, Topping</span></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Nuss-Spezialitäten</summary>
+          <ul class="liste">
+            <li><span>701 Krokant Teller</span><span class="p">9,00 €</span><span class="z">Eis, Sahne, Krokant, Nusslikör, Schokotopping</span></li>
+            <li><span>702 Herren-Haselnuss Teller</span><span class="p">9,00 €</span><span class="z">Eis, Haselnüsse, Krokant, Nusslikör, Schokotopping, Sahne</span></li>
+            <li><span>703 Walnuss Teller</span><span class="p">9,00 €</span><span class="z">Eis, Walnüsse, Sahne, Walnusslikör, Schokotopping</span></li>
+            <li><span>704 Amaretto-Mandel Teller</span><span class="p">8,00 €</span><span class="z">Eis, Sahne, Amarettini, Amarettolikör, Schokostreusel, Schokotopping</span></li>
+            <li><span>705 Pistazien Teller <span class="badge" style="vertical-align:middle">Neu</span></span><span class="p">11,00 €</span><span class="z">Echtes sizilianisches Pistazieneis, Pistazien, Nusslikör, Schokotopping</span></li>
+            <li class="info">Alle Becher statt mit Likör auch mit Topping. Extra-Schälchen Pistazien oder Schokosoße je 2,00 €.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Schoko-Spezialitäten</summary>
+          <ul class="liste">
+            <li><span>1001 Schoko Teller</span><span class="p">9,00 €</span><span class="z">Eis, Sahne, Schokotopping, Schokostreusel</span></li>
+            <li><span>1002 Stracciatella Teller</span><span class="p">9,00 €</span><span class="z">Eis, Sahne, Copertura, Schokotopping</span></li>
+            <li><span>1003 Tartufo Teller<sup>1</sup></span><span class="p">9,50 €</span><span class="z">Schoko- und Nusseis, Sahne, Schokotopping, Schokostreusel, Cherry-Brandy-Likör, Amarenakirsche</span></li>
+            <li><span>1004 Cappuccino Teller</span><span class="p">9,00 €</span><span class="z">Eis, Sahne, Mokkalikör, Schokotopping</span></li>
+            <li><span>1005 Cup Dänemark</span><span class="p">9,00 €</span><span class="z">Vanilleeis, Sahne, heißes Schokotopping extra dazu</span></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Die Pralinés</summary>
+          <ul class="liste">
+            <li><span>1201 Eisteller mit Schoko-Minz-Plätzchen</span><span class="p">9,00 €</span><span class="z">Eis, Sahne, After-Eight-Plätzchen, Likör, Schokostreusel, Topping</span></li>
+            <li><span>1202 Eisteller mit Cookies &amp; Oreo</span><span class="p">9,00 €</span><span class="z">Eis, Sahne, Oreo- und Cookie-Plätzchen, Schokostreusel, Topping</span></li>
+            <li><span>1203 Eisteller mit Rocher</span><span class="p">9,50 €</span><span class="z">Eis, Sahne, Rocher-Pralinen, Schokostreusel, Topping (saisonbedingt eventuell nicht verfügbar)</span></li>
+            <li><span>1204 Pralinen Teller</span><span class="p">9,00 €</span><span class="z">Eis, Sahne, verschiedene Pralinen, Likör, Schokostreusel, Topping</span></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Kinder-Freude <small>je 6,00 €</small></summary>
+          <ul class="liste">
+            <li><span>401 Kinder Becher<sup>1</sup></span><span class="p">6,00 €</span><span class="z">Eis mit Sahne und Streuseln</span></li>
+            <li><span>402 Kinder Spaghetti<sup>1</sup></span><span class="p">6,00 €</span><span class="z">Eis, Smarties, Sahne, Erdbeertopping, Schokostreusel</span></li>
+            <li><span>403 Micky Maus<sup>1</sup></span><span class="p">6,00 €</span><span class="z">Eis, Sahne, Streusel, Smarties, Schokotopping</span></li>
+            <li><span>404 Biene Maja<sup>1</sup></span><span class="p">6,00 €</span><span class="z">Eis, Smarties, Sahne, Schokosticks, Streusel, Schokotopping</span></li>
+            <li><span>405 Pinocchio<sup>1</sup></span><span class="p">6,00 €</span><span class="z">Eis, Sahne, Smarties, Streusel</span></li>
+            <li><span>406 Donald Duck<sup>1</sup></span><span class="p">6,00 €</span><span class="z">Eis, Sahne, Smarties, Streusel</span></li>
+          </ul>
+        </details>
+      </div>
+      <div>
+        <details>
+          <summary>Eisportionen &amp; Extras</summary>
+          <ul class="liste">
+            <li><span>120 Sonder-Portion, 1 Kugel</span><span class="p">2,50 €</span></li>
+            <li><span>121 Kleine Portion, 2 Kugeln</span><span class="p">4,00 €</span></li>
+            <li><span>122 Normale Portion, 3 Kugeln</span><span class="p">6,00 €</span></li>
+            <li><span>123 Große Portion, 4 Kugeln</span><span class="p">8,00 €</span></li>
+            <li><span>124 XL-Portion, 5 Kugeln</span><span class="p">10,00 €</span></li>
+            <li><span>125 Echte sizil. Pistazie, 1 Kugel</span><span class="p">2,20 €</span></li>
+            <li><span>80 Portion Sahne</span><span class="p">2,00 €</span></li>
+            <li><span>81 Topping (Soße) nach Wahl</span><span class="p">1,50 €</span></li>
+            <li><span>82 Likör nach Wahl<sup>1</sup></span><span class="p">2,00 €</span></li>
+            <li><span>83 Schuss Grappa / 84 Schuss Rum (1 cl)</span><span class="p">2,00 €</span></li>
+            <li><span>85 Krokant</span><span class="p">1,50 €</span></li>
+            <li><span>86 Amarenakirschen<sup>1</sup> (5 Stück)</span><span class="p">3,00 €</span></li>
+            <li><span>87 Bunte Streusel<sup>1</sup> / 90 extra Hörnchen / 92 Mini-Smarties</span><span class="p">je 0,50 €</span></li>
+            <li><span>88/89 Schokoraspeln dunkel oder hell</span><span class="p">1,60 €</span></li>
+            <li><span>91 extra Haselnüsse oder Walnüsse</span><span class="p">1,50 €</span></li>
+            <li><span>95 Portion frischer Obstsalat</span><span class="p">3,00 €</span></li>
+            <li><span>Wau-Wau-Eis für Hunde (Lachs, Hühnerleber oder Rind)</span><span class="p">4,00 €</span></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Milchmix &amp; Eiskaffee</summary>
+          <ul class="liste">
+            <li><span>100 Milch Mix nach Wahl 0,3 l</span><span class="p">5,00 €</span></li>
+            <li><span>101 Milch Mix mit Sahne 0,3 l</span><span class="p">5,50 €</span></li>
+            <li><span>102 Milch Mix groß 0,5 l</span><span class="p">7,50 €</span></li>
+            <li><span>103 Milch Mix groß mit Sahne 0,5 l</span><span class="p">8,00 €</span></li>
+            <li><span>104 Eiskaffee 0,3 l</span><span class="p">7,00 €</span></li>
+            <li><span>105 Eiskaffee groß 0,5 l</span><span class="p">9,00 €</span></li>
+            <li><span>106 Eisschokolade 0,3 l</span><span class="p">7,00 €</span></li>
+            <li><span>107 Eisschokolade groß 0,5 l</span><span class="p">9,00 €</span></li>
+            <li><span>108 Joghurt Frappé nach Wahl 0,3 l</span><span class="p">8,50 €</span></li>
+            <li><span>112 Flipper</span><span class="p">8,50 €</span><span class="z">Vanilleeis, Orangensaft, Amarena<sup>1</sup>, Sahne</span></li>
+            <li><span>113 Flipper groß</span><span class="p">10,00 €</span></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Cocktails &amp; Mocktails <small>je 9,00 €</small></summary>
+          <ul class="liste">
+            <li><span>Sex on the Beach <small>(alkoholfrei: Safer Sex on the Beach)</small></span><span class="p">9,00 €</span><span class="z">Orange, Pfirsich, Cranberry, Zitrone, mit Wodka</span></li>
+            <li><span>Pornstar <small>(Virgin Punch)</small> <span class="badge" style="vertical-align:middle">Neu</span></span><span class="p">9,00 €</span><span class="z">Maracuja und Vanille, mit Wodka</span></li>
+            <li><span>Piña Colada <small>(Virgin Colada)</small></span><span class="p">9,00 €</span><span class="z">Kokos und Ananas, mit Rum</span></li>
+            <li><span>Mojito <small>(Virgin Mojito)</small></span><span class="p">9,00 €</span><span class="z">Limette und Minze, mit Rum</span></li>
+            <li><span>Mai Tai <small>(Virgin Mai Tai)</small></span><span class="p">9,00 €</span><span class="z">Mandel, Orange, Limette, mit braunem Rum</span></li>
+            <li class="info">100 % vegan, ohne künstliche Farbstoffe. Alle auch als Mocktail ohne Alkohol. Zwei gleiche Cocktails: je 8,50 €.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Kaffee &amp; Tee</summary>
+          <ul class="liste">
+            <li><span>300 Kaffee / 302 koffeinfrei</span><span class="p">3,50 €</span></li>
+            <li><span>301 Kaffee groß</span><span class="p">5,00 €</span></li>
+            <li><span>303 Espresso / 307 Espresso Macchiato</span><span class="p">3,50 €</span></li>
+            <li><span>304 Espresso Gold (100 % Arabica)</span><span class="p">3,80 €</span></li>
+            <li><span>305 Espresso Doppio</span><span class="p">5,50 €</span></li>
+            <li><span>306 Espresso Corretto</span><span class="p">4,50 €</span></li>
+            <li><span>308 Cappuccino</span><span class="p">4,80 €</span></li>
+            <li><span>309 Cappuccino mit Sahne</span><span class="p">5,00 €</span></li>
+            <li><span>310 Caffè Latte · 311 Latte Macchiato</span><span class="p">4,80 €</span></li>
+            <li><span>312 Heißer Kakao · 314 Heiße Milch mit Honig</span><span class="p">4,80 €</span></li>
+            <li><span>313 Heißer Kakao mit Sahne</span><span class="p">5,00 €</span></li>
+            <li><span>315–317 Mokka (medium, süß, leicht gezuckert)</span><span class="p">3,50 €</span></li>
+            <li><span>318 Kännchen Kaffee / 319 koffeinfrei</span><span class="p">6,50 €</span></li>
+            <li><span>321 Heißer Kakao mit Amaretto</span><span class="p">6,50 €</span></li>
+            <li><span>322 Heißer Amaretto mit Sahne</span><span class="p">6,80 €</span></li>
+            <li><span>323 Irish Coffee · 324 Russische Schokolade</span><span class="p">7,00 €</span></li>
+            <li><span>331–335 Tee (Schwarz, Minz, Kamille, Früchte, Grün)</span><span class="p">3,50 €</span></li>
+            <li><span>336 Frischer Minztee · 327 Schwarzer Tee mit frischer Minze</span><span class="p">4,00 €</span></li>
+            <li><span>337 Kännchen Schwarzer Tee</span><span class="p">6,50 €</span></li>
+            <li><span>338 Tee mit Rum (2 cl)</span><span class="p">7,20 €</span></li>
+            <li class="info">Alle Heißgetränke auch to go im Pfandbecher. Kaffee von mocambo.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Waffeln, Strudel &amp; Kuchen</summary>
+          <ul class="liste">
+            <li><span>1300 Riesen-Waffel mit Puderzucker</span><span class="p">5,50 €</span><span class="z">frisch gebacken, mit Vanille-, Zitronen- und Mandelaroma</span></li>
+            <li><span>mit Sahne, Eis, Banane, Erdbeeren, Waldbeeren, heißen Himbeeren oder Kirschen, Likör</span><span class="p">je + 2,00 €</span></li>
+            <li><span>mit Naturjoghurt oder Nutella</span><span class="p">je + 1,50 €</span></li>
+            <li><span>mit Grand Marnier · mit frischem Obstsalat</span><span class="p">+ 2,50 / 3,00 €</span></li>
+            <li><span>1320 Apfelstrudel mit Zimt &amp; Vanillesoße</span><span class="p">5,00 €</span><span class="z">mit Sahne oder 1 Kugel Eis je + 2,00 €</span></li>
+            <li><span>1330 Sahnetorte oder Kuchen</span><span class="p">5,50 €</span></li>
+            <li><span>1340 Tiramisu (hausgemacht)</span><span class="p">5,00 €</span></li>
+            <li class="info">Bei großem Andrang an heißen Tagen gibt es manchmal keine Waffeln. Fragt einfach unser Team.</li>
+          </ul>
+        </details>
+        <details id="allergene">
+          <summary>Allergene &amp; Zusatzstoffe</summary>
+          <ul class="liste">
+            <li class="info">Wir machen unser Eis täglich frisch im Haus. Je nach Saison und Rohstoff können sich Zutaten und Allergene leicht ändern. Die tagesaktuelle Allergentafel hängt im Café aus, unser Team hilft euch gern weiter. Spuren von Allergenen (z. B. Nüsse, Milch, Ei, Gluten) lassen sich in der handwerklichen Herstellung nicht ausschließen.</li>
+            <li class="info">Zusatzstoffe: <sup>1</sup> mit Farbstoff · <sup>6</sup> mit Koffein · <sup>8</sup> mit kakaohaltiger Fettglasur · <sup>9</sup> mit Geschmack. Einige Sorten und Toppings können E-Farbstoffe enthalten.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GESCHICHTE -->
+<section id="geschichte" class="geschichte" aria-labelledby="geschichte-titel">
+  <div class="wrap raster">
+    <figure class="auf">
+      <img src="img/schild-bronze.webp" alt="Beleuchtetes Bronze-Logo der Café EisBar mit Kaffeetasse und Schriftzug EisBar" width="1400" height="684" loading="lazy">
+      <img class="alt" src="img/eiswagen.webp" alt="Historisches Schwarz-Weiß-Foto: Eismann mit dem Eiswagen des Ital. Eis-Café Venezia" width="900" height="536" loading="lazy">
+      <figcaption>Damals der Eiswagen des „Ital. Eis-Café Venezia“, heute die EisBar. Das Rezept ist geblieben.</figcaption>
+    </figure>
+    <div class="auf">
+      <p class="kicker">Eisbar &amp; Venezia</p>
+      <h2 id="geschichte-titel">Unveränderte Familien&shy;rezeptur</h2>
+      <p class="lead">Unser Eis machen wir jeden Tag selbst, so wie es schon im Eiscafé Venezia gemacht wurde: mit Milch, Sahne und Früchten, ohne Abkürzungen.</p>
+      <p>Auch als Kosten und Personal knapp wurden, haben wir an der handwerklichen Herstellung im Haus festgehalten. Dafür kommen viele Gäste seit Jahren zu uns an die Ruhrpromenade.</p>
+      <blockquote class="zitat">
+        <p>„Eine der wenigen, noch verbleibenden, echten italienischen Eisdielen in Mülheim.“</p>
+        <cite>Google-Bewertung</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- MEHR ALS EINE KUGEL -->
+<section id="mehr" aria-labelledby="mehr-titel">
+  <div class="wrap">
+    <div class="kopfzeile auf">
+      <div>
+        <p class="kicker">Mehr als eine Kugel</p>
+        <h2 id="mehr-titel">Feiern, verschenken, mitnehmen</h2>
+      </div>
+    </div>
+    <div class="mehr">
+      <article class="kachel feier auf">
+        <img src="img/feier-terrasse.webp" alt="Gedeckte Tafel mit Buffet für eine Feier auf der Terrasse an der Ruhr" width="1200" height="900" loading="lazy">
+        <div class="innen">
+          <h3>Eure Feier bei uns</h3>
+          <p>Geburtstag, Familienfeier oder Kindergarten-Abschluss: Wir bieten euch ungestörte Räume und helfen bei der Deko. Ihr zahlt keine Raumgebühr, nur das, was ihr verzehrt (Mindestverzehr 100 €).</p>
+          <p><strong>Highlight für Kinder:</strong> Zusammen mit unserem Eismann machen sie selbst traditionelles italienisches Eis.</p>
+          <div class="unten"><a class="btn btn-umriss" href="https://wa.me/491734860201?text=Hallo%20EisBar-Team%2C%20wir%20m%C3%B6chten%20eine%20Feier%20anfragen." target="_blank" rel="noopener">Feier per WhatsApp anfragen</a></div>
+        </div>
+      </article>
+      <article class="kachel tuerkis auf">
+        <h3>Gutscheine</h3>
+        <p class="gross">ab 15 €</p>
+        <p>Für jede Gelegenheit, zwei Jahre gültig. Gibt es bei uns im Café.</p>
+      </article>
+      <article class="kachel dunkel auf">
+        <h3>Cocktails &amp; Mocktails</h3>
+        <p class="gross">9 €</p>
+        <p>Fünf Klassiker, frisch gemixt, 100 % vegan. Alle auch ohne Alkohol. Zwei gleiche für je 8,50 €.</p>
+      </article>
+      <article class="kachel auf">
+        <h3>Waffeln &amp; Strudel</h3>
+        <p>Frisch gebackene Riesen-Waffeln ab 5,50 €, warmer Apfelstrudel mit Vanillesoße und hausgemachtes Tiramisu. Dazu ein Cappuccino.</p>
+      </article>
+      <article class="kachel auf">
+        <h3>To go &amp; für den Hund</h3>
+        <p>Eis und alle Heißgetränke zum Mitnehmen, Kaffee im Pfandbecher. Und für Vierbeiner gibt es Wau-Wau-Eis mit Lachs, Hühnerleber oder Rind für 4 €.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STIMMEN -->
+<section class="stimmen-bg" aria-labelledby="stimmen-titel">
+  <div class="wrap">
+    <h2 id="stimmen-titel" class="auf" style="margin-bottom:36px">Das sagen unsere Gäste</h2>
+    <div class="stimmen">
+      <div class="note auf">
+        <b>4,4</b>
+        <span class="sterne" aria-hidden="true">★★★★☆</span>
+        <span>aus 164 Google-Bewertungen</span>
+      </div>
+      <figure class="stimme auf"><p>„Sehr schöne Eisdiele … nette Bedienung und das Eis ist super lecker.“</p><cite>Google-Bewertung</cite></figure>
+      <figure class="stimme auf"><p>„Der Apfelstrudel ist einfach super und die Bedienung mehr als freundlich.“</p><cite>Google-Bewertung</cite></figure>
+      <figure class="stimme auf"><p>„Tolle Aussicht, super leckeres Eis und ein unglaublich herzlicher Service.“</p><cite>Google-Bewertung</cite></figure>
+    </div>
+  </div>
+</section>
+
+<!-- BESUCH -->
+<section id="jobs" class="jobs-bg" aria-labelledby="jobs-titel">
+  <div class="wrap jobs">
+    <div class="auf">
+      <p class="kicker">Jobs (m/w/d)</p>
+      <h2 id="jobs-titel">Komm in unser Team!</h2>
+      <p class="lead">Wir suchen Verstärkung für die EisBar an der Ruhrpromenade, zur baldigen Einstellung. Erfahrung im Eiscafé ist gern gesehen.</p>
+      <ul class="arten" aria-label="Anstellungsarten">
+        <li>Vollzeit</li><li>Teilzeit</li><li>Minijob</li>
+      </ul>
+      <div class="knoepfe">
+        <a class="btn btn-tuerkis" href="tel:+491734860201">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          0173 48 60 201
+        </a>
+        <a class="btn btn-umriss" href="mailto:park-service@arcor.de?subject=Bewerbung%20Caf%C3%A9%20EisBar">Per E-Mail bewerben</a>
+      </div>
+      <p class="hinweis">Anrufen täglich von 9 bis 20 Uhr. Oder schreib uns an park-service@arcor.de.</p>
+    </div>
+    <ul class="stellen auf" aria-label="Offene Stellen">
+      <li>Betriebsleiter</li>
+      <li>Schichtleiter</li>
+      <li>Eismann / Eisfrau</li>
+      <li>Servicekraft / Kellner</li>
+      <li>Thekenkraft</li>
+      <li>Spül- &amp; Reinigungs&shy;kraft</li>
+    </ul>
+  </div>
+</section>
+
+<section id="besuch" class="besuch" aria-labelledby="besuch-titel">
+  <div class="wrap raster">
+    <figure class="auf">
+      <img src="img/ruhrpromenade.webp" alt="Ruhrpromenade in Mülheim mit der Terrasse der EisBar und türkisen Schirmen am Wasser" width="1200" height="900" loading="lazy">
+    </figure>
+    <div class="auf">
+      <p class="kicker">Anfahrt &amp; Öffnungszeiten</p>
+      <h2 id="besuch-titel">Direkt an der Ruhr</h2>
+      <div class="pause-hinweis" id="pause-hinweis"><strong>Winterpause:</strong> Ab dem 10. Februar 2027 sind wir wieder da.</div>
+      <table class="zeiten" id="zeiten">
+        <caption class="skip">Öffnungszeiten in der Saison</caption>
+        <tr data-tag="1"><th scope="row">Montag</th><td>9–21 Uhr</td></tr>
+        <tr data-tag="2"><th scope="row">Dienstag</th><td>9–21 Uhr</td></tr>
+        <tr data-tag="3"><th scope="row">Mittwoch</th><td>9–21 Uhr</td></tr>
+        <tr data-tag="4"><th scope="row">Donnerstag</th><td>9–21 Uhr</td></tr>
+        <tr data-tag="5"><th scope="row">Freitag</th><td>9–21:30 Uhr</td></tr>
+        <tr data-tag="6"><th scope="row">Samstag</th><td>9–21:30 Uhr</td></tr>
+        <tr data-tag="0"><th scope="row">Sonntag</th><td>9–21 Uhr</td></tr>
+      </table>
+      <ul class="kontakt">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Ruhrpromenade 1, 45468 Mülheim an der Ruhr<br><small>Plus Code CVHG+6V</small></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+491734860201">0173 4860201</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:park.more@gmx.de">park.more@gmx.de</a></li>
+      </ul>
+      <div class="knoepfe">
+        <a class="btn btn-tuerkis" href="https://maps.app.goo.gl/4VZfNa4UCac9TSuE6" target="_blank" rel="noopener">Route in Google Maps</a>
+        <a class="btn btn-umriss" href="https://wa.me/491734860201" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-umriss" href="https://www.tiktok.com/@eiscafe_eisbar" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <div class="raster">
+      <div>
+        <a class="marke" href="#"><img src="img/logo-eisbar.webp" alt="Café EisBar" width="169" height="64" loading="lazy" style="height:64px"></a>
+        <p style="margin-top:16px">Italienisches Eis aus eigener Herstellung an der Ruhrpromenade in Mülheim an der Ruhr.</p>
+      </div>
+      <div>
+        <h3>Öffnungszeiten</h3>
+        <p>So–Do 9–21 Uhr<br>Fr &amp; Sa 9–21:30 Uhr<br>Saison: 10. Februar bis 15. November</p>
+      </div>
+      <div>
+        <h3>Kontakt</h3>
+        <ul>
+          <li>Ruhrpromenade 1, 45468 Mülheim</li>
+          <li><a href="tel:+491734860201">0173 4860201</a></li>
+          <li><a href="mailto:park.more@gmx.de">park.more@gmx.de</a></li>
+          <li><a href="https://www.tiktok.com/@eiscafe_eisbar" target="_blank" rel="noopener">TikTok @eiscafe_eisbar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Info</h3>
+        <ul>
+          <li><a href="#karte">Komplette Karte</a></li>
+          <li><a href="#allergene">Allergene &amp; Zusatzstoffe</a></li>
+          <li><a href="#jobs">Jobs – wir suchen dich</a></li>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="unten">
+      <span>© <span id="jahr">2026</span> Café EisBar · Eisbar &amp; Venezia</span>
+      <span>Website: KSKN Studio</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add("js");
+
+// Menü (mobil)
+const knopf = document.getElementById("menue-knopf"), nav = document.getElementById("nav");
+knopf.addEventListener("click", () => {
+  const offen = nav.classList.toggle("offen");
+  knopf.setAttribute("aria-expanded", offen);
+  knopf.textContent = offen ? "Schließen" : "Menü";
+});
+nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("offen"); knopf.setAttribute("aria-expanded", false); knopf.textContent = "Menü"; } });
+
+// Sorten-Filter
+document.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === chip));
+  const f = chip.dataset.filter;
+  document.querySelectorAll("#sorten-liste .sorte").forEach(s => { s.hidden = f !== "alle" && !s.dataset.art.split(" ").includes(f); });
+}));
+
+// Öffnungsstatus: Saison 10.02.–15.11., sonst Winterpause
+(function () {
+  const zeiten = { 0: [9, 21], 1: [9, 21], 2: [9, 21], 3: [9, 21], 4: [9, 21], 5: [9, 21.5], 6: [9, 21.5] };
+  const saison = { von: "02-10", bis: "11-15" };
+  const jetzt = new Date();
+  const md = String(jetzt.getMonth() + 1).padStart(2, "0") + "-" + String(jetzt.getDate()).padStart(2, "0");
+  const fmt = h => (h % 1 ? Math.floor(h) + ":30" : h) + " Uhr";
+  const tag = jetzt.getDay(), [auf, zu] = zeiten[tag], stunde = jetzt.getHours() + jetzt.getMinutes() / 60;
+  const status = document.getElementById("status"), titel = document.getElementById("status-titel"), text = document.getElementById("status-text");
+  const leiste = document.getElementById("leiste"), pause = document.getElementById("pause-hinweis");
+  document.getElementById("jahr").textContent = jetzt.getFullYear();
+  const zeile = document.querySelector('#zeiten tr[data-tag="' + tag + '"]');
+
+  if (md < saison.von || md > saison.bis) {
+    const jahr = md > saison.bis ? jetzt.getFullYear() + 1 : jetzt.getFullYear();
+    status.dataset.zustand = "pause";
+    titel.textContent = "Winterpause bis 9. Februar";
+    text.textContent = "Ab 10.02." + jahr + " wieder täglich ab 9 Uhr geöffnet. So–Do 9–21 Uhr, Fr & Sa 9–21:30 Uhr.";
+    leiste.innerHTML = "<strong>Winterpause:</strong> Ab dem 10. Februar " + jahr + " sind wir wieder an der Ruhr für euch da.";
+    pause.innerHTML = "<strong>Winterpause:</strong> Ab dem 10. Februar " + jahr + " sind wir wieder da.";
+    return;
+  }
+  pause.hidden = true;
+  if (zeile) zeile.classList.add("heute");
+  if (stunde >= auf && stunde < zu) {
+    status.dataset.zustand = "offen";
+    titel.textContent = "Jetzt geöffnet";
+    text.textContent = "Heute bis " + fmt(zu) + ". Komm vorbei, die Theke ist voll.";
+    leiste.innerHTML = "<strong>Heute geöffnet</strong> bis " + fmt(zu) + " · Ruhrpromenade, Mülheim";
+  } else {
+    status.dataset.zustand = "zu";
+    titel.textContent = stunde < auf ? "Heute ab " + fmt(auf) : "Für heute geschlossen";
+    text.textContent = stunde < auf ? "Heute geöffnet von " + fmt(auf) + " bis " + fmt(zu) + "." : "Morgen wieder ab " + fmt(zeiten[(tag + 1) % 7][0]) + ".";
+    leiste.innerHTML = stunde < auf ? "<strong>Heute geöffnet</strong> " + fmt(auf).replace(" Uhr", "") + "–" + fmt(zu) : "<strong>Morgen</strong> wieder ab " + fmt(zeiten[(tag + 1) % 7][0]);
+  }
+})();
+
+// Sanft einblenden
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("da"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".auf").forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll(".auf").forEach(el => el.classList.add("da"));
+}
+</script>
+</body>
+</html>
