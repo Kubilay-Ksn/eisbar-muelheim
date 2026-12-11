@@ -29,6 +29,8 @@ Dann http://localhost:8123 öffnen.
 
 ## Offen vor dem Livegang
 
+- `<meta name="robots" content="noindex, nofollow">` in `index.html` entfernen (gerade nur Vorschau).
+
 - Impressum und Datenschutz ausfüllen.
 - Bewerbungs-E-Mail bestätigen: `park-service@arcor.de` oder `park-services@arcor.de`.
 - Original-Logodatei (SVG/PNG) statt des freigestellten Fotos.
